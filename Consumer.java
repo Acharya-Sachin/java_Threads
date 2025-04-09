@@ -1,5 +1,5 @@
 /**
- * An action that repeatedly removes a greeting from a queue.
+ * An action that repeatedly reads a greeting from a queue.
  */
 public class Consumer implements Runnable {
    // queue will be set to aQueue in constructor
