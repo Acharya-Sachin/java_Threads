@@ -61,24 +61,28 @@ public class BoundedQueue<E> {
     * @return the object that has been read from the queue
     * @precondition !isEmpty()
     */
-   public synchronized E read() {
+   public synchronized E read() throws InterruptedException {
       // reads an element from the head of the queue.
       // Then update the where_to_read index and elements_not_yet_read.
+      // First check whether there are elements to read.
+      while (isEmpty()) {
+         wait(); // Wait until there is an element.
+      }
 
-      // If where_to_read equals the length of the queue, then set where_to_read to 0.
+      @SuppressWarnings("unchecked") // Suppress the type cast warning (elements is an Object, E is a Generic type)
 
-      // This may cause old data to be overwritten on the next
-      // invocation if elements are not read from queue or
-      // caller does not check if queue is full.
-      // Suppress the type cast warning (elements is an Object, E is a Generic type)
-      @SuppressWarnings("unchecked")
       E r = (E) elements[where_to_read];
+      // Increment where_to_read. If it equals the length of the queue, then
+      // set where_to_read to 0. The where_to_read++ and the if statement can be
+      // written more compactly as:
+      // where_to_read = (where_to_read + 1) % elements.length;
+      // but we code it the following way for clarity and understanding
       where_to_read++;
-      elements_not_yet_read--;
       if (where_to_read == elements.length) {
          where_to_read = 0;
       }
-
+      elements_not_yet_read--;
+      notifyAll();
       return r;
    }
 

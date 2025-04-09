@@ -34,13 +34,11 @@ public class Consumer implements Runnable {
       try {
          int i = 1;
          while (i <= greetingCount) {
-            if (!queue.isEmpty()) {
-               String greeting = queue.read();
-               System.out.println(greeting);
-               i++;
-            }
-            Thread.sleep((int) (Math.random() * DELAY));
+            String greeting = queue.read(); // Read the queue
+            System.out.println(greeting);
+            i++; // Increment how many greetings have been read
          }
+         Thread.sleep((int) (Math.random() * DELAY));
       } catch (InterruptedException exception) {
       }
    }
