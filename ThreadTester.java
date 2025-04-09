@@ -14,15 +14,15 @@ public class ThreadTester {
       // Create two Producer runnables with different greeetings
       // Then create a single consumer runnable which will consume and
       // print out the greetings if queue.setDebug() is set to true.
-      Runnable run1 = new Producer("Hello, World!", 
+      Runnable run1 = new Producer("Hello, World!",
             queue, GREETING_COUNT);
-      Runnable run2 = new Producer("Buenos Dias!", 
+      Runnable run2 = new Producer("Buenos Dias!",
             queue, GREETING_COUNT);
       Runnable run3 = new Consumer(queue, 2 * GREETING_COUNT);
-      
-      Thread thread1 = new Thread(run1,"Producer HW");
-      Thread thread2 = new Thread(run2,"Producer BD");
-      Thread thread3 = new Thread(run3,"Consumer");
+
+      Thread thread1 = new Thread(run1, "Producer HW");
+      Thread thread2 = new Thread(run2, "Producer BD");
+      Thread thread3 = new Thread(run3, "Consumer");
 
       thread1.start();
       thread2.start();
@@ -38,4 +38,3 @@ public class ThreadTester {
       }
    }
 }
-
