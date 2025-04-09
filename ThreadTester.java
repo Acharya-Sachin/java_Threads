@@ -1,14 +1,12 @@
-/**
-   This program runs two threads in parallel.
-*/
-public class ThreadTester
-{
-   public static void main(String[] args)
-   {
-      // Create a BoundedQueue with a capacity designated in the constructor.
-      // A BoundedQueue is a FIFO queue defined in BoundedQueue.java
-      // queue.Debug(true) will cause queue status to printed to console.
-      BoundedQueue<String> queue = new BoundedQueue<String>(10);
+
+import java.util.concurrent.ArrayBlockingQueue;
+
+public class ThreadTester {
+   public static void main(String[] args) {
+      // Use an ArrayBlockingQueue instead of our own custom queue
+      // because it has built in functions that avoid race conditions
+      // that might happen in custom data structures.
+      ArrayBlockingQueue<String> queue = new ArrayBlockingQueue<String>(10);
 
       // GREETING_COUNT represents how many times a greeting will be generated.
       final int GREETING_COUNT = 100;
