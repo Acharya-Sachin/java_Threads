@@ -70,6 +70,8 @@ public class BoundedQueue<E> {
       // This may cause old data to be overwritten on the next
       // invocation if elements are not read from queue or
       // caller does not check if queue is full.
+      // Suppress the type cast warning (elements is an Object, E is a Generic type)
+      @SuppressWarnings("unchecked")
       E r = (E) elements[where_to_read];
       where_to_read++;
       elements_not_yet_read--;
