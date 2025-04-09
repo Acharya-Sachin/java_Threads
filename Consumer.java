@@ -40,6 +40,12 @@ public class Consumer implements Runnable {
          }
          Thread.sleep((int) (Math.random() * DELAY));
       } catch (InterruptedException exception) {
+         // It is good practice to report and handle unexpected interrupts.
+         // Here we only report it and don't take any action because this is
+         // not the focus of this program (although we can add some code later to demo
+         // a hypothetical situation )
+         System.out.println("Thread " + Thread.currentThread().getName() + " was interrupted.");
+         Thread.currentThread().interrupt();
       }
    }
 
