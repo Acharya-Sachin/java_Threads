@@ -38,7 +38,7 @@ public class BoundedQueue<E> {
       // This may cause old data to be overwritten on the next
       // invocation if elements are not read from queue or
       // caller does not check if queue is full.
-      while (elements_not_yet_read == elements.length) {
+      while (isFull()) {
          wait(); // Wait until the queue has space.
       }
       elements[where_to_write] = newValue;
