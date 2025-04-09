@@ -59,7 +59,7 @@ public class BoundedQueue<E> {
       // reads an element from the head of the queue.
       // Then update the where_to_read index and elements_not_yet_read.
       // First check whether there are elements to read.
-      while (elements_not_yet_read == 0) {
+      while (isEmpty()) {
          wait(); // Wait until there is an element.
       }
 
