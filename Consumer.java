@@ -37,8 +37,8 @@ public class Consumer implements Runnable {
             String greeting = queue.read(); // Read the queue
             System.out.println(greeting);
             i++; // Increment how many greetings have been read
+            Thread.sleep((int) (Math.random() * DELAY));
          }
-         Thread.sleep((int) (Math.random() * DELAY));
       } catch (InterruptedException exception) {
          // It is good practice to report and handle unexpected interrupts.
          // Here we only report it and don't take any action because this is
